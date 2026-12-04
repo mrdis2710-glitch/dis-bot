@@ -58,7 +58,7 @@ async function start(){
     const text = raw.toLowerCase();
     const jid = m.key.remoteJid;
     if(m.key.fromMe) return;
-
+    if(jid.endsWith('@g.us')) return;
     if(humanChats.has(jid)){
       if(text==='bot' || text.includes('rudi bot')){ humanChats.delete(jid); await sock.sendMessage(jid, {text: 'Sawa nimerudi! 😊 Unataka kuona nini?'}); }
       return;
