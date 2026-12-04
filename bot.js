@@ -163,3 +163,6 @@ sock.ev.on('group-participants.update', async (anu) => {
     }
   } catch(e){ console.log(e) }
 });
+}
+
+connect();
