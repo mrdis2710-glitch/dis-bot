@@ -165,4 +165,4 @@ sock.ev.on('group-participants.update', async (anu) => {
 });
 }
 
-connect();
+start();
