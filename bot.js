@@ -139,3 +139,21 @@ async function start(){
   }
 }
 start();
+// ===== WELCOME & GOODBYE =====
+sock.ev.on('group-participants.update', async (anu) => {
+  try {
+    const metadata = await sock.groupMetadata(anu.id);
+    for (let p of anu.participants) {
+      let num = p.split('@')[0];
+      let count = metadata.participants.length;
+      let gname = metadata.subject;
+
+      if (anu.action == 'add') {
+        await sock.sendMessage(anu.id, { text: `✦ *WELCOME* ✦\n\nKaribu @${num} kwenye *${gname}*\n\nSisi ni *${count} Members* sasa.\nAndika *.menu* kuona bidhaa zetu 🔥`, mentions: [p] });
+      }
+      if (anu.action == 'remove') {
+        await sock.sendMessage(anu.id, { text: `✦ *GOODBYE* ✦\n\nA member has left the group.\n+${num} ametoka.\n\n*${count} Members* now\nGROUP: *${gname}*` });
+      }
+    }
+  } catch(e){ console.log(e) }
+});
