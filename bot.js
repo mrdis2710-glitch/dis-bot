@@ -138,8 +138,7 @@ async function start(){
     }, 5000);
   }
 }
-start();
-// ===== WELCOME & GOODBYE =====
+// ===== WELCOME & GOODBYE NA PICHA =====
 sock.ev.on('group-participants.update', async (anu) => {
   try {
     const metadata = await sock.groupMetadata(anu.id);
@@ -147,12 +146,21 @@ sock.ev.on('group-participants.update', async (anu) => {
       let num = p.split('@')[0];
       let count = metadata.participants.length;
       let gname = metadata.subject;
+      let pp;
+      try { pp = await sock.profilePictureUrl(p, 'image'); } catch { pp = 'https://i.ibb.co/2kRZq0B/default.jpg'; }
 
       if (anu.action == 'add') {
-        await sock.sendMessage(anu.id, { text: `✦ *WELCOME* ✦\n\nKaribu @${num} kwenye *${gname}*\n\nSisi ni *${count} Members* sasa.\nAndika *.menu* kuona bidhaa zetu 🔥`, mentions: [p] });
+        await sock.sendMessage(anu.id, {
+          image: { url: pp },
+          caption: `✦ *WELCOME* ✦\n\nKaribu @${num} kwenye *${gname}*\n\nSisi ni *${count} Members* sasa.\nAndika *.menu* kuona bidhaa zetu 🔥`,
+          mentions: [p]
+        });
       }
       if (anu.action == 'remove') {
-        await sock.sendMessage(anu.id, { text: `✦ *GOODBYE* ✦\n\nA member has left the group.\n+${num} ametoka.\n\n*${count} Members* now\nGROUP: *${gname}*` });
+        await sock.sendMessage(anu.id, {
+          image: { url: pp },
+          caption: `✦ *GOODBYE* ✦\n\nA member has left the group.\n+${num} ametoka.\n\n*${count} Members* now\nGROUP: *${gname}*`
+        });
       }
     }
   } catch(e){ console.log(e) }
