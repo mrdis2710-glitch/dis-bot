@@ -136,9 +136,7 @@ async function start(){
     setTimeout(async ()=>{
       try{ const code = await sock.requestPairingCode('255651824775'); console.log('PAIRING CODE YAKO:', code); }catch(e){ console.log('JARIBU TENA:', e.message); }
     }, 5000);
-  }
-}
-// ===== WELCOME & GOODBYE NA PICHA =====
+  }// ===== WELCOME & GOODBYE NA PICHA =====
 sock.ev.on('group-participants.update', async (anu) => {
   try {
     const metadata = await sock.groupMetadata(anu.id);
